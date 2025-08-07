@@ -9,10 +9,13 @@ from thresholding import ApplyThreshold
 cap = cv2.VideoCapture('videos/challenge.mp4')
 cc = CameraCalibration('camera_cal/', rebuild_model=False)
 
-fourcc = cv2.cv.FOURCC('m', 'p', '4', 'v')
+# ...existing code...
+# fourcc = cv2.cv.FOURCC('m', 'p', '4', 'v')
+fourcc = cv2.VideoWriter_fourcc(*'mp4v')  # OpenCV 4.x compatible
 _, sample_image = cap.read()
 size = (1280, 900)
 out = cv2.VideoWriter('Advanced_Lane_detector_3.mp4', fourcc, 25, size, True)
+# ...existing code...
 
 at = ApplyThreshold()
 pt = ImageWarper()
